@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-083030-5608-bergman-q19-conjecture8-semigroup-power-image",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(S\\) be a finite nilpotent semigroup with absorbing zero. For a positive integer \\(n\\), let \\(S^{(n)}=\\{x^n\\mid x\\in S\\}\\). Does every such \\(S\\) satisfy\n\\[\n\\left|S\\setminus\\{0\\}\\right|\\ge n\\,\\left|S^{(n)}\\setminus\\{0\\}\\right|\n\\]\nfor every positive integer \\(n\\)?",
+          "title": "Bergman’s Question 19 on the semigroup version of Eggert’s Conjecture without commutativity",
+          "value": "The question tests whether the bound on the number of distinct nonzero values of a power map follows from finiteness, associativity and nilpotence alone. Truncated cyclic semigroups attain equality whenever the exponent divides their number of nonzero elements."
+        },
+        "zh": {
+          "statement": "设 \\(S\\) 是带吸收零元的有限幂零半群。对正整数 \\(n\\)，记 \\(S^{(n)}=\\{x^n\\mid x\\in S\\}\\)。对所有这样的 \\(S\\) 和每个正整数 \\(n\\)，是否都有下式？\n\\[\n\\left|S\\setminus\\{0\\}\\right|\\ge n\\,\\left|S^{(n)}\\setminus\\{0\\}\\right|\n\\]",
+          "title": "Bergman 第 19 问中 Eggert 猜想半群版本的去交换性推广",
+          "value": "本题考察有限性、结合律和幂零性是否足以限制幂映射的不同非零值数目。当指数整除非零元素数时，截断循环半群达到等号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "George M. Bergman"
+        ],
+        "locator": "arXiv:1206.0326v2, §4, Question 19, printed p. 8, the branch dropping commutativity from §3, Conjecture 8, equation (8), printed p. 5.",
+        "path": "README.md",
+        "prior_credit": "Bergman posed the generalization and gave truncated cyclic equality examples for Conjecture 8 in §5. His Lemma 9 gives an implication for the commutative statement. The magma following Example 20 violates the nonassociative analogue. Example 21 concerns a graded nonassociative algebra. Haobo Ma and Wenlin Zhang give associative noncommutative examples for the contracted-algebra Question 15 branch in Corollaries 4 and 6 of their v5 manuscript. The sources and fixed formalization checked here yield no full proof or refutation of the associative power-image bound.",
+        "revision": "14b245e3e659feeda372dea1da0778d4877ea7cf",
+        "sha256": "19c215b2658e302d3365db43072ec7a9684788c3502ab7a392179b904aa28ea8"
+      },
+      "state": "preparing",
+      "target_digest": "42dd1a78fc93e5633ad60bfb3c90b0f6a9b4ea8f4dd51a0199b32b4bd2db46b2"
+    }
+  }
 }
