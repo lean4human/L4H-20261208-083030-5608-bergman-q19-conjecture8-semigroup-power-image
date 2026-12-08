@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The singleton zero semigroup is included. A multiplicative identity is compatible with global nilpotence only in that trivial case.",
+      "clause": "finite-associative-semigroup-with-zero",
+      "conclusion": "The bound ranges over the resulting class after dropping commutativity.",
+      "definitions": "SemigroupWithZero supplies associative multiplication, zero, and the two absorption laws. Finite supplies finiteness of the whole carrier.",
+      "dependencies": "Conjecture 8 supplies the finite semigroup with zero. Question 19 removes the commutativity hypothesis.",
+      "hypotheses": "Every finite associative semigroup with absorbing zero is eligible for the nilpotence antecedent.",
+      "nonvacuity": "For example, truncate words in two letters at length two and adjoin an absorbing zero. The products ab and ba survive as distinct elements and all triple products vanish.",
+      "quantifiers": "The carrier is arbitrary in the universe of the target.",
+      "scope_and_credit": "Bergman poses this branch in §4, Question 19. Example 20 changes associativity as well and concerns a separate class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is length one and forces the singleton semigroup.",
+      "clause": "uniform-nilpotence",
+      "conclusion": "All products of the chosen length equal zero. The all-zero factor sequence realizes zero, giving equality of the product set with {0}.",
+      "definitions": "The base case of positiveProduct reads the single entry. Its successor case multiplies the first entry by the product of the ordered tail.",
+      "dependencies": "Conventions 7 give S^d = {0} for some positive d. Associativity makes the right-associated Lean product agree with any bracketing.",
+      "hypotheses": "The carrier has associative multiplication and an absorbing zero.",
+      "nonvacuity": "On the truncated two-letter semigroup, choose k = 2. Its length-two products include nonzero words.",
+      "quantifiers": "One existential length k + 1 precedes the universal quantifier over factor sequences.",
+      "scope_and_credit": "The same nilpotence requirement applies after removing commutativity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the power map is the identity and the bound is an equality. Exponents at least the nilpotence length have a zero nonzero-power count.",
+      "clause": "positive-exponent",
+      "conclusion": "The same n controls the power and the cardinality multiplier.",
+      "definitions": "For positive n, the index n - 1 gives exactly n factors in positivePower.",
+      "dependencies": "Conjecture 8, equation (8), quantifies every positive integer. Its commutative proof reduction in Lemma 9 uses closure of the power image under multiplication.",
+      "hypotheses": "The exponent is positive. The carrier is nilpotent with the previously quantified length.",
+      "nonvacuity": "A truncated cyclic semigroup with nonzero elements x, x², x³, x⁴ gives two nonzero squares at n = 2.",
+      "quantifiers": "The universal quantifier ranges over all positive exponents.",
+      "scope_and_credit": "Question 19 retains arbitrary positive exponents.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Different roots for a value produce the same subtype element. Zero is excluded irrespective of its roots.",
+      "clause": "distinct-nonzero-power-values",
+      "conclusion": "Nat.card counts the distinct nonzero image values.",
+      "definitions": "positivePower uses a constant sequence. NonzeroPowers is the subtype of possible values y with y ≠ 0 and a root. Existence of a root is a proposition.",
+      "dependencies": "Conventions 7 distinguish S^(n), the pure power image, from S^n, the mixed product set.",
+      "hypotheses": "The power uses the same semigroup operation, with the index supplied by the statement.",
+      "nonvacuity": "For a four-element nonzero cyclic truncation the nonzero squares are exactly x² and x⁴.",
+      "quantifiers": "For each y in the carrier, a root x may be any element of S.",
+      "scope_and_credit": "Question 11 compares mixed product sets of a subset X under extra hypotheses. Question 15 quantifies vectors in the contracted span.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton case gives 0 ≤ 0. Equation (8) allows equality and a violation would require a strict reverse inequality.",
+      "clause": "cardinality-inequality",
+      "conclusion": "The Lean inequality is equation (8) written with ≤.",
+      "definitions": "Both subtypes are finite through Finite S. The right side of the Lean inequality counts all nonzero elements of S.",
+      "dependencies": "Bergman’s §5 gives the cyclic truncations and their equality case in (13).",
+      "hypotheses": "The inequality uses the common nilpotence hypothesis and the stated positive exponent.",
+      "nonvacuity": "With four nonzero elements in the truncated cyclic example and n = 2, equation (8) reads 4 ≥ 2 × 2.",
+      "quantifiers": "The inequality is required for every eligible S and every positive n.",
+      "scope_and_credit": "The work of Ma and Zhang, v5 Corollaries 4 and 6, gives contracted-algebra counterexamples to the Question 15 branch. The paper’s coverage table places this power-image bound outside those results.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2901cc4dcb3330be27185b32dabca7752dbd4592ffe66d79cb164e1fd3974e6a",
+  "repository": "lean4human/L4H-20261208-083030-5608-bergman-q19-conjecture8-semigroup-power-image",
+  "reviewer_operation": "site-review-z0Fc_4BTb2eJe85gRgu-NBfNEqmLHNny-5gw2h6opZ8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "At https://arxiv.org/html/1206.0326v2#Thmtheorem19, Question 19 asks whether the generalization of Conjecture 8 holds after dropping commutativity. Conjecture 8 on page 5 gives exactly the inequality for every positive n. The frozen manuscript and Lean retain finiteness, associativity, the two-sided absorbing zero, and one common positive vanishing length for all products. The constant-factor powers, the nonzero value subtype, and the multiplication by the same positive n preserve both sides and the direction of (8). The commutative Lean4Human entry retains IsMulCommutative, so the frozen target registers the separate generalization. Examples 20 and 21 are nonassociative. Ma and Zhang’s v5 manuscript and the fixed TrureTuring cancellation declarations address the Question 15 branch. The audited sources leave the unrestricted associative power-image inequality without a verified answer.",
+  "source_digest": "19c215b2658e302d3365db43072ec7a9684788c3502ab7a392179b904aa28ea8",
+  "target_id": "proposition"
+}
