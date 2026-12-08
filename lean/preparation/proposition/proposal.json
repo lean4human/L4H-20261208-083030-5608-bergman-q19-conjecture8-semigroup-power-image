@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(S\\) be a finite nilpotent semigroup with absorbing zero.",
+      "id": "finite-associative-semigroup-with-zero",
+      "lean_fragment": "∀ (S : Type*) [SemigroupWithZero S] [Finite S],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Nilpotence means there is an integer \\(d\\ge 1\\) such that \\(s_1s_2\\cdots s_d=0\\) for all \\(s_1,\\ldots,s_d\\in S\\).",
+      "id": "uniform-nilpotence",
+      "lean_fragment": "∃ k : ℕ, ∀ xs : Fin (k + 1) → S, BergmanQ19Conjecture8.positiveProduct k xs = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every positive integer \\(n\\)?",
+      "id": "positive-exponent",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let \\(S^{(n)}=\\{x^n\\mid x\\in S\\}\\).",
+      "id": "distinct-nonzero-power-values",
+      "lean_fragment": "{y : S // y ≠ 0 ∧ ∃ x : S, BergmanQ19Conjecture8.positivePower x k = y}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\left|S\\setminus\\{0\\}\\right|\\ge n\\,\\left|S^{(n)}\\setminus\\{0\\}\\right|",
+      "id": "cardinality-inequality",
+      "lean_fragment": "n * Nat.card (BergmanQ19Conjecture8.NonzeroPowers S (n - 1)) ≤\n        Nat.card {x : S // x ≠ 0}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-14b245e3e659feeda372dea1da0778d4877ea7cf",
+  "reading": {
+    "en": {
+      "contribution": "This target records the cardinality inequality from equation (8) on all finite nilpotent associative semigroups with absorbing zero, including the commutative cases.",
+      "credit": "George M. Bergman, Thoughts on Eggert’s Conjecture, arXiv:1206.0326v2, §4, Question 19, printed page 8, and §3, Conjecture 8, equation (8), printed page 5. The first preprint dated 1 June 2012 already asks about dropping commutativity. The 2014 publication is Contemporary Mathematics 609, pp. 1–17, DOI 10.1090/conm/609/12101.",
+      "motivation": "Bergman asks which of the bounds and assertions surrounding Eggert’s Conjecture survive relaxation of their algebraic hypotheses.",
+      "statement": "Let \\(S\\) be a finite nilpotent semigroup with absorbing zero. For a positive integer \\(n\\), let \\(S^{(n)}=\\{x^n\\mid x\\in S\\}\\). Does every such \\(S\\) satisfy\n\\[\n\\left|S\\setminus\\{0\\}\\right|\\ge n\\,\\left|S^{(n)}\\setminus\\{0\\}\\right|\n\\]\nfor every positive integer \\(n\\)?",
+      "title": "Bergman’s Question 19 on the semigroup version of Eggert’s Conjecture without commutativity"
+    },
+    "zh": {
+      "contribution": "该冻结目标把式 (8) 的计数不等式推广到所有带吸收零元的有限结合幂零半群，其中包含交换半群。",
+      "credit": "George M. Bergman 在 arXiv:1206.0326v2 第 4 节第 19 问（第 8 页）提出本分支，所推广的式 (8) 见第 3 节猜想 8（第 5 页）。2012 年 6 月 1 日的初版已询问撤去交换律。正式出版见 Contemporary Mathematics 第 609 卷（2014），第 1–17 页，DOI 10.1090/conm/609/12101。",
+      "motivation": "Bergman 探讨放宽代数假设后，Eggert 猜想的相关不等式和命题能否继续成立。",
+      "statement": "设 \\(S\\) 是带吸收零元的有限幂零半群。对正整数 \\(n\\)，记 \\(S^{(n)}=\\{x^n\\mid x\\in S\\}\\)。对所有这样的 \\(S\\) 和每个正整数 \\(n\\)，是否都有下式？\n\\[\n\\left|S\\setminus\\{0\\}\\right|\\ge n\\,\\left|S^{(n)}\\setminus\\{0\\}\\right|\n\\]",
+      "title": "Bergman 第 19 问中 Eggert 猜想半群版本的去交换性推广"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-083030-5608-bergman-q19-conjecture8-semigroup-power-image",
+  "review_scope": {
+    "boundary_cases": "Index zero represents one factor. At n = 1 the image consists of the same nonzero elements. The singleton zero semigroup is permitted. All powers with n at least the nilpotence length vanish.",
+    "correspondence": {
+      "conclusion": "The number of distinct nonzero n-th powers, multiplied by n, is at most the number of nonzero elements in the entire semigroup.",
+      "correspondence": "Use d = k + 1 for the nilpotence length and k = n − 1 for a positive exponent n. Associativity identifies the recursive product with the product in the paper. The cardinalities of the two finite value subtypes are the set cardinalities in equation (8).",
+      "definitions": "Conventions 7 define mixed products, pure powers and nilpotence. The recursive product has k + 1 ordered factors. A constant sequence yields an individual power and the subtype collects its nonzero values.",
+      "hypotheses": "The frozen English text and supplied Chinese metadata specify a finite associative semigroup with absorbing zero, uniform nilpotence and a positive exponent. Those are exactly the hypotheses of the Lean target.",
+      "reviewer": "site-review-z0Fc_4BTb2eJe85gRgu-NBfNEqmLHNny-5gw2h6opZ8",
+      "scope": "The Conjecture 8 branch of Question 19 drops commutativity. The five numbered sibling branches concern mixed product sets, contracted algebras, or dimensions of vector subspaces. Bergman’s nonassociative examples change the domain.",
+      "source_statement": "George M. Bergman, Thoughts on Eggert’s Conjecture, arXiv:1206.0326v2, §4, Question 19, printed page 8, and §3, Conjecture 8, equation (8), printed page 5."
+    },
+    "dependencies": "Conventions 7, Conjecture 8 and Question 19 fix the statement. Mathlib supplies SemigroupWithZero, Finite and Nat.card. Ma–Zhang v5 and the TrureTuring models are related evidence for a different branch.",
+    "domains": "The target uses a universe-polymorphic carrier with SemigroupWithZero and Finite, and natural-number exponents with an explicit positivity guard.",
+    "nonvacuity": "The cyclic truncations attain equality when the exponent divides the number of nonzero elements. The right-zero truncations give strictly noncommutative eligible semigroups.",
+    "preparer": "site-publication-14b245e3e659feeda372dea1da0778d4877ea7cf",
+    "reviewer": "site-review-z0Fc_4BTb2eJe85gRgu-NBfNEqmLHNny-5gw2h6opZ8",
+    "source_sha256": "19c215b2658e302d3365db43072ec7a9684788c3502ab7a392179b904aa28ea8",
+    "target_digest": "42dd1a78fc93e5633ad60bfb3c90b0f6a9b4ea8f4dd51a0199b32b4bd2db46b2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "George M. Bergman"
+    ],
+    "locator": "arXiv:1206.0326v2, §4, Question 19, printed p. 8, the branch dropping commutativity from §3, Conjecture 8, equation (8), printed p. 5.",
+    "path": "README.md",
+    "prior_credit": "Bergman posed the generalization and gave truncated cyclic equality examples for Conjecture 8 in §5. His Lemma 9 gives an implication for the commutative statement. The magma following Example 20 violates the nonassociative analogue. Example 21 concerns a graded nonassociative algebra. Haobo Ma and Wenlin Zhang give associative noncommutative examples for the contracted-algebra Question 15 branch in Corollaries 4 and 6 of their v5 manuscript. The sources and fixed formalization checked here yield no full proof or refutation of the associative power-image bound.",
+    "revision": "14b245e3e659feeda372dea1da0778d4877ea7cf",
+    "sha256": "19c215b2658e302d3365db43072ec7a9684788c3502ab7a392179b904aa28ea8"
+  },
+  "source_digest": "19c215b2658e302d3365db43072ec7a9684788c3502ab7a392179b904aa28ea8",
+  "sources": {
+    "README.md": {
+      "sha256": "19c215b2658e302d3365db43072ec7a9684788c3502ab7a392179b904aa28ea8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.GroupWithZero.Defs\nimport Mathlib.Data.Fin.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\n\n/-- The product of the `k + 1` entries, using the semigroup multiplication. -/\ndef BergmanQ19Conjecture8.positiveProduct {S : Type*} [Mul S] :\n    (k : ℕ) → (Fin (k + 1) → S) → S\n  | 0, xs => xs 0\n  | k + 1, xs => xs 0 * BergmanQ19Conjecture8.positiveProduct k (fun i => xs i.succ)\n\n/-- The power with `k + 1` factors all equal to `x`. -/\ndef BergmanQ19Conjecture8.positivePower {S : Type*} [Mul S] (x : S) (k : ℕ) : S :=\n  BergmanQ19Conjecture8.positiveProduct k (fun _ => x)\n\n/-- A single positive length at which every product equals the absorbing zero. -/\ndef BergmanQ19Conjecture8.Nilpotent (S : Type*) [SemigroupWithZero S] : Prop :=\n  ∃ k : ℕ, ∀ xs : Fin (k + 1) → S, BergmanQ19Conjecture8.positiveProduct k xs = 0\n\n/-- The distinct nonzero powers with `k + 1` factors, counted by their values in `S`. -/\ndef BergmanQ19Conjecture8.NonzeroPowers (S : Type*) [SemigroupWithZero S] (k : ℕ) :=\n  {y : S // y ≠ 0 ∧ ∃ x : S, BergmanQ19Conjecture8.positivePower x k = y}\n\n/-- Bergman, *Thoughts on Eggert's Conjecture*, Question 19 for Conjecture 8. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (S : Type*) [SemigroupWithZero S] [Finite S],\n    BergmanQ19Conjecture8.Nilpotent S →\n    ∀ n : ℕ, 0 < n →\n      n * Nat.card (BergmanQ19Conjecture8.NonzeroPowers S (n - 1)) ≤\n        Nat.card {x : S // x ≠ 0}\n",
+    "state": "preparing",
+    "target_digest": "42dd1a78fc93e5633ad60bfb3c90b0f6a9b4ea8f4dd51a0199b32b4bd2db46b2"
+  },
+  "target_id": "proposition"
+}
