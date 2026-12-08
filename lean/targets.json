@@ -24,6 +24,30 @@
           "value": "本题考察有限性、结合律和幂零性是否足以限制幂映射的不同非零值数目。当指数整除非零元素数时，截断循环半群达到等号。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero represents one factor. At n = 1 the image consists of the same nonzero elements. The singleton zero semigroup is permitted. All powers with n at least the nilpotence length vanish.",
+        "correspondence": {
+          "conclusion": "The number of distinct nonzero n-th powers, multiplied by n, is at most the number of nonzero elements in the entire semigroup.",
+          "correspondence": "Use d = k + 1 for the nilpotence length and k = n − 1 for a positive exponent n. Associativity identifies the recursive product with the product in the paper. The cardinalities of the two finite value subtypes are the set cardinalities in equation (8).",
+          "definitions": "Conventions 7 define mixed products, pure powers and nilpotence. The recursive product has k + 1 ordered factors. A constant sequence yields an individual power and the subtype collects its nonzero values.",
+          "hypotheses": "The frozen English text and supplied Chinese metadata specify a finite associative semigroup with absorbing zero, uniform nilpotence and a positive exponent. Those are exactly the hypotheses of the Lean target.",
+          "reviewer": "site-review-z0Fc_4BTb2eJe85gRgu-NBfNEqmLHNny-5gw2h6opZ8",
+          "scope": "The Conjecture 8 branch of Question 19 drops commutativity. The five numbered sibling branches concern mixed product sets, contracted algebras, or dimensions of vector subspaces. Bergman’s nonassociative examples change the domain.",
+          "source_statement": "George M. Bergman, Thoughts on Eggert’s Conjecture, arXiv:1206.0326v2, §4, Question 19, printed page 8, and §3, Conjecture 8, equation (8), printed page 5."
+        },
+        "dependencies": "Conventions 7, Conjecture 8 and Question 19 fix the statement. Mathlib supplies SemigroupWithZero, Finite and Nat.card. Ma–Zhang v5 and the TrureTuring models are related evidence for a different branch.",
+        "domains": "The target uses a universe-polymorphic carrier with SemigroupWithZero and Finite, and natural-number exponents with an explicit positivity guard.",
+        "evidence": {
+          "audit_sha256": "9cbbc0441edd2da7d757a22dbab00f5f124940f1c5e54706c669f1af6d6f5a65",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2901cc4dcb3330be27185b32dabca7752dbd4592ffe66d79cb164e1fd3974e6a"
+        },
+        "nonvacuity": "The cyclic truncations attain equality when the exponent divides the number of nonzero elements. The right-zero truncations give strictly noncommutative eligible semigroups.",
+        "preparer": "site-publication-14b245e3e659feeda372dea1da0778d4877ea7cf",
+        "reviewer": "site-review-z0Fc_4BTb2eJe85gRgu-NBfNEqmLHNny-5gw2h6opZ8",
+        "source_sha256": "19c215b2658e302d3365db43072ec7a9684788c3502ab7a392179b904aa28ea8",
+        "target_digest": "42dd1a78fc93e5633ad60bfb3c90b0f6a9b4ea8f4dd51a0199b32b4bd2db46b2"
+      },
       "source": {
         "authors": [
           "George M. Bergman"
@@ -34,7 +58,7 @@
         "revision": "14b245e3e659feeda372dea1da0778d4877ea7cf",
         "sha256": "19c215b2658e302d3365db43072ec7a9684788c3502ab7a392179b904aa28ea8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "42dd1a78fc93e5633ad60bfb3c90b0f6a9b4ea8f4dd51a0199b32b4bd2db46b2"
     }
   }
